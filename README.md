@@ -26,7 +26,7 @@ curl -fsSL https://raw.githubusercontent.com/nakatamaho/octave-mplapack/main/too
 
 Run these two commands in order; do not paste them onto one shell line. The
 second command does not use `sudo`, and writes under your home directory. The
-installer selects gmpfrxx_mkII 1.5.0 and the published 0.5.1 package by
+installer selects gmpfrxx_mkII 1.5.0 and the published 0.5.2 package by
 default. It also repairs installed MPLAPACK `.pc` metadata on Ubuntu systems
 where `libmpc-dev` does not provide `mpc.pc`. The installer prints the wrapper
 path. With the default paths, start it from the shell as follows:
@@ -59,7 +59,9 @@ instead of the wrapper and want to control the notice yourself, run
 
 - The source archive now dates its files from the release commit instead of
   1970-01-01, which Debian rejected. The code is unchanged from 0.5.1.
-- The installer still defaults to the published 0.5.1 package.
+- The installer now defaults to the published 0.5.2 package; set
+  `OCTAVE_VERSION=0.5.1` or `OCTAVE_VERSION=0.5.0` to select an earlier
+  release.
 
 ### 0.5.1 — 2026-09-23
 

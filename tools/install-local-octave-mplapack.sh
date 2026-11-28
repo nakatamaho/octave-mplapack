@@ -12,8 +12,8 @@ set -eu
 # gmpfrxx_mkII 1.5.0, MPLAPACK 3.0.1, and the selected package archive with
 # curl when they are absent, builds the local gmpfrxx_mkII/MPLAPACK stack, and
 # installs the mplapack-interop Octave package into an isolated prefix.  The
-# default channel selects the published 0.5.1 release; the immutable 0.5.0
-# release remains selectable with OCTAVE_VERSION=0.5.0.  With no arguments,
+# default channel selects the published 0.5.2 release; the immutable 0.5.1
+# and 0.5.0 releases remain selectable with OCTAVE_VERSION=0.5.1 or 0.5.0.  With no arguments,
 # the generated wrapper
 # starts the configured Octave environment and loads the package:
 #
@@ -37,7 +37,8 @@ set -eu
 #   gmpfrxx_mkII.1.5.0.tar.xz (default; 1.4.1 remains selectable)
 #   mplapack-3.0.1.tar.xz
 #   mplapack-interop-0.5.0.tar.gz (previous release)
-#   mplapack-interop-0.5.1.tar.gz (default release channel)
+#   mplapack-interop-0.5.1.tar.gz (previous release)
+#   mplapack-interop-0.5.2.tar.gz (default release channel)
 #   mplapack-interop-0.5.0-dev.tar.gz (dev channel)
 #   mplapack-interop-0.4.0.tar.gz (historical channel)
 #
@@ -115,7 +116,7 @@ case "$OCTAVE_CHANNEL" in
         fi
         ;;
     release)
-        OCTAVE_VERSION="${OCTAVE_VERSION:-0.5.1}"
+        OCTAVE_VERSION="${OCTAVE_VERSION:-0.5.2}"
         OCTAVE_TAR="${OCTAVE_TAR:-$SRC/mplapack-interop-${OCTAVE_VERSION}.tar.gz}"
         case "$OCTAVE_VERSION" in
             0.5.0)
@@ -126,8 +127,12 @@ case "$OCTAVE_CHANNEL" in
                 OCTAVE_SHA256="${OCTAVE_SHA256:-50622b177d9e320ad8c02d4c15aae037a0643c27300a5ead529f4e829ad8d080}"
                 OCTAVE_URL="${OCTAVE_URL:-https://github.com/nakatamaho/octave-mplapack/releases/download/v0.5.1/mplapack-interop-0.5.1.tar.gz}"
                 ;;
+            0.5.2)
+                OCTAVE_SHA256="${OCTAVE_SHA256:-55baa7b862441d30fd36b25fddeb1083621a65c8120c7d5864c5bd56ded77f27}"
+                OCTAVE_URL="${OCTAVE_URL:-https://github.com/nakatamaho/octave-mplapack/releases/download/v0.5.2/mplapack-interop-0.5.2.tar.gz}"
+                ;;
             *)
-                die "unsupported release version: $OCTAVE_VERSION (use 0.5.0 or 0.5.1)"
+                die "unsupported release version: $OCTAVE_VERSION (use 0.5.0, 0.5.1, or 0.5.2)"
                 ;;
         esac
         ;;

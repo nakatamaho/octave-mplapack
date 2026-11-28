@@ -8,7 +8,9 @@ The code is unchanged from 0.5.1.
 - Every file in the 0.5.1 archive was dated 1970-01-01, which Debian
   rejected (Debian bug #1153471). Archive timestamps now come from the
   release commit, and the packaging script refuses dates before 1980.
-- The installer still defaults to the published 0.5.1 package.
+- The installer now defaults to the published 0.5.2 package; set
+  `OCTAVE_VERSION=0.5.1` or `OCTAVE_VERSION=0.5.0` to select an earlier
+  release.
 
 ## mplapack-interop 0.5.1 (2026-09-23)
 
